@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANGREN IJARA</title>
+<style>
+:root{--navy:#14213d;--gold:#f4b400;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}
+header{background:var(--navy);color:white;padding:26px 16px;text-align:center}
+h1{margin:0;color:var(--gold);letter-spacing:2px}header p{margin:9px 0 0}
+main{max-width:900px;margin:24px auto;padding:0 14px}
+.panel{background:white;padding:18px;border-radius:14px;box-shadow:0 4px 18px #14213d12;margin-bottom:18px}
+button{background:var(--gold);border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd2dc;border-radius:8px;font:inherit}
+.listing{border:1px solid #e2e6ed;padding:14px;border-radius:10px;margin:10px 0}
+.muted{color:#667085;font-size:14px}
+footer{text-align:center;padding:22px;color:#667085}
+</style>
+</head>
+<body>
+<header><h1>ANGREN IJARA</h1><p>Angren shahrida ijara uylar va kvartiralar</p></header>
+<main>
+<section class="panel">
+<h2>Ijara e’lonlari</h2>
+<p>Angren bo‘yicha ijara uylarini shu yerdan ko‘ring.</p>
+<button onclick="document.getElementById('form').hidden=false">E’lon qo‘shish</button>
+<p class="muted">Eslatma: hozircha e’lonlar ushbu brauzerda saqlanadi. Barcha foydalanuvchilar ko‘rishi uchun umumiy ma’lumotlar bazasi ulash kerak.</p>
+</section>
+<section class="panel" id="form" hidden>
+<h2>Yangi e’lon</h2>
+<form id="listingForm">
+<label>E’lon nomi<input name="title" required placeholder="Masalan: 2 xonali kvartira"></label>
+<label>Narxi<input name="price" required placeholder="Masalan: 2 000 000 so‘m/oy"></label>
+<label>Manzil<input name="address" required placeholder="Angren, mavze yoki dahasi"></label>
+<label>Telefon<input name="phone" required placeholder="Aloqa raqami"></label>
+<label>Ma’lumot<textarea name="details" rows="3" placeholder="Uy haqida qisqacha"></textarea></label>
+<button type="submit">Saqlash</button>
+</form>
+</section>
+<section class="panel"><h2>Oxirgi e’lonlar</h2><div id="list"><p class="muted">Hozircha e’lon yo‘q.</p></div></section>
+</main>
+<footer>© ANGREN IJARA</footer>
+<script>
+const key='angren_ijara_listings';
+function render(){const items=JSON.parse(localStorage.getItem(key)||'[]');const el=document.getElementById('list');el.innerHTML=items.length?'':'<p class="muted">Hozircha e’lon yo‘q.</p>';items.forEach(x=>{const d=document.createElement('article');d.className='listing';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.price+' · '+x.address;const q=document.createElement('p');q.textContent=x.details;const t=document.createElement('p');t.textContent='Telefon: '+x.phone;d.append(h,p,q,t);el.prepend(d)})}
+document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));const items=JSON.parse(localStorage.getItem(key)||'[]');items.unshift(x);localStorage.setItem(key,JSON.stringify(items));e.target.reset();document.getElementById('form').hidden=true;render()});render();
+</script>
+</body></html>
