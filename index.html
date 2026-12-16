@@ -1,49 +1,79 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ANGREN IJARA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b67">
+<title>ANGREN IJARA — Angrenda ijara uylar</title>
 <style>
-:root{--navy:#14213d;--gold:#f4b400;--bg:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}
-header{background:var(--navy);color:white;padding:26px 16px;text-align:center}
-h1{margin:0;color:var(--gold);letter-spacing:2px}header p{margin:9px 0 0}
-main{max-width:900px;margin:24px auto;padding:0 14px}
-.panel{background:white;padding:18px;border-radius:14px;box-shadow:0 4px 18px #14213d12;margin-bottom:18px}
-button{background:var(--gold);border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd2dc;border-radius:8px;font:inherit}
-.listing{border:1px solid #e2e6ed;padding:14px;border-radius:10px;margin:10px 0}
-.muted{color:#667085;font-size:14px}
-footer{text-align:center;padding:22px;color:#667085}
+:root{--blue:#123b67;--blue2:#0b2a4a;--gold:#ffbf36;--bg:#f3f6fa;--ink:#172638;--muted:#6d7b8b;--line:#e3e9f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+.top{background:var(--blue2);color:#fff;padding:10px 18px;font-size:13px}.wrap{max-width:1100px;margin:auto;padding:0 16px}
+header{background:linear-gradient(120deg,var(--blue2),#1c5689);color:white;padding:26px 0 34px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:12px;background:var(--gold);color:var(--blue2);display:grid;place-items:center;font-weight:900;font-size:22px}
+h1{font-size:27px;letter-spacing:1.4px;margin:0;color:#fff}header p{color:#dce9f5;margin:7px 0 20px}
+.searchbox{display:grid;grid-template-columns:1fr 190px auto;gap:9px;background:#fff;padding:9px;border-radius:13px;box-shadow:0 8px 25px #071c3333}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+.searchbox input,.searchbox select{border:0;background:#f5f7fa}
+button{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer;background:var(--gold);color:#302100}
+button:hover{filter:brightness(.97)}.primary{background:var(--gold)}.secondary{background:#eaf1f8;color:var(--blue)}
+main{padding:24px 0 50px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h2{font-size:21px;margin:0 0 5px}.muted{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.filters select{width:auto;min-width:150px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #14213d0b}
+.photo{height:145px;background:linear-gradient(135deg,#dce8f3,#f4ead2);display:grid;place-items:center;color:#64809b;font-size:42px}
+.cardbody{padding:15px}.price{font-size:19px;font-weight:800;color:var(--blue);margin:9px 0}.tag{display:inline-block;background:#edf4fb;color:var(--blue);padding:5px 8px;border-radius:20px;font-size:12px}
+.card h3{font-size:17px;margin:9px 0}.meta{font-size:13px;color:var(--muted);line-height:1.7}.phone{display:block;margin-top:10px;color:var(--blue);font-weight:700;text-decoration:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 3px 12px #14213d0b}
+#form{display:none}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.formgrid .wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin:8px 0;color:#34465a}
+.empty{background:#fff;border:1px dashed #cbd6e2;border-radius:14px;text-align:center;padding:38px 16px;color:var(--muted);grid-column:1/-1}
+footer{background:#0b2a4a;color:#d5e1ed;text-align:center;padding:23px;font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f2d99e;border-radius:10px;padding:12px;color:#725313;font-size:13px;line-height:1.5;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.searchbox{grid-template-columns:1fr}.toolbar{align-items:flex-start}.toolbar button{white-space:nowrap}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.toolbar{flex-direction:column}.filters select{flex:1;min-width:130px}h1{font-size:23px}}
 </style>
 </head>
 <body>
-<header><h1>ANGREN IJARA</h1><p>Angren shahrida ijara uylar va kvartiralar</p></header>
-<main>
-<section class="panel">
-<h2>Ijara e’lonlari</h2>
-<p>Angren bo‘yicha ijara uylarini shu yerdan ko‘ring.</p>
-<button onclick="document.getElementById('form').hidden=false">E’lon qo‘shish</button>
-<p class="muted">Eslatma: hozircha e’lonlar ushbu brauzerda saqlanadi. Barcha foydalanuvchilar ko‘rishi uchun umumiy ma’lumotlar bazasi ulash kerak.</p>
-</section>
-<section class="panel" id="form" hidden>
-<h2>Yangi e’lon</h2>
-<form id="listingForm">
+<div class="top"><div class="wrap">Angren shahri bo‘yicha ijara uylar va kvartiralar</div></div>
+<header><div class="wrap">
+<div class="brand"><div class="mark">A</div><div><h1>ANGREN IJARA</h1><div style="font-size:12px;color:#dce9f5;letter-spacing:1px">UY TOPISHNING QULAY YO‘LI</div></div></div>
+<p>Angrendan o‘zingizga mos ijara uyini toping</p>
+<div class="searchbox"><input id="search" placeholder="Uy nomi yoki manzil bo‘yicha qidirish..."><select id="typeSearch"><option value="">Barcha turdagi uylar</option><option>Kvartira</option><option>Hovli</option><option>Xona</option></select><button onclick="render()">Qidirish</button></div>
+</div></header>
+<main class="wrap">
+<div class="toolbar"><div><h2>Ijara e’lonlari</h2><div class="muted" id="count">Barcha e’lonlar</div></div><button class="primary" onclick="toggleForm(true)">＋ E’lon joylash</button></div>
+<div class="filters"><select id="sort" onchange="render()"><option value="new">Avval yangi</option><option value="cheap">Avval arzon</option><option value="expensive">Avval qimmat</option></select><select id="district" onchange="render()"><option value="">Barcha hududlar</option><option>1-mavze</option><option>2-mavze</option><option>3-mavze</option><option>4-mavze</option><option>5-mavze</option><option>Boshqa</option></select></div>
+<section class="panel" id="form"><div class="toolbar"><div><h2>Yangi e’lon joylash</h2><div class="muted">Uy haqida ma’lumotlarni kiriting</div></div><button class="secondary" onclick="toggleForm(false)">Yopish</button></div>
+<form id="listingForm"><div class="formgrid">
 <label>E’lon nomi<input name="title" required placeholder="Masalan: 2 xonali kvartira"></label>
+<label>Uy turi<select name="type"><option>Kvartira</option><option>Hovli</option><option>Xona</option></select></label>
 <label>Narxi<input name="price" required placeholder="Masalan: 2 000 000 so‘m/oy"></label>
-<label>Manzil<input name="address" required placeholder="Angren, mavze yoki dahasi"></label>
-<label>Telefon<input name="phone" required placeholder="Aloqa raqami"></label>
-<label>Ma’lumot<textarea name="details" rows="3" placeholder="Uy haqida qisqacha"></textarea></label>
-<button type="submit">Saqlash</button>
-</form>
+<label>Hudud<select name="district"><option>1-mavze</option><option>2-mavze</option><option>3-mavze</option><option>4-mavze</option><option>5-mavze</option><option>Boshqa</option></select></label>
+<label class="wide">To‘liq manzil<input name="address" required placeholder="Angren, mavze yoki dahasi"></label>
+<label>Telefon raqami<input name="phone" required type="tel" placeholder="+998 90 123 45 67"></label>
+<label>Rasm havolasi (ixtiyoriy)<input name="image" type="url" placeholder="https://..."></label>
+<label class="wide">Qo‘shimcha ma’lumot<textarea name="details" rows="3" placeholder="Xonalar soni, sharoitlari va boshqa ma’lumotlar"></textarea></label>
+</div><button type="submit">E’lonni saqlash</button></form>
+<div class="notice">Hozirgi sinov versiyasida e’lonlar faqat shu brauzerda saqlanadi. Barcha odamlarga bir xil ko‘rinishi uchun saytga umumiy ma’lumotlar bazasini ulash kerak.</div>
 </section>
-<section class="panel"><h2>Oxirgi e’lonlar</h2><div id="list"><p class="muted">Hozircha e’lon yo‘q.</p></div></section>
-</main>
-<footer>© ANGREN IJARA</footer>
+<div class="grid" id="list"><div class="empty">Hozircha e’lonlar yo‘q.<br><br>“E’lon joylash” tugmasi orqali birinchi e’lonni kiriting.</div></div>
+</main><footer>© 2026 ANGREN IJARA · Angren shahri</footer>
 <script>
 const key='angren_ijara_listings';
-function render(){const items=JSON.parse(localStorage.getItem(key)||'[]');const el=document.getElementById('list');el.innerHTML=items.length?'':'<p class="muted">Hozircha e’lon yo‘q.</p>';items.forEach(x=>{const d=document.createElement('article');d.className='listing';const h=document.createElement('h3');h.textContent=x.title;const p=document.createElement('p');p.textContent=x.price+' · '+x.address;const q=document.createElement('p');q.textContent=x.details;const t=document.createElement('p');t.textContent='Telefon: '+x.phone;d.append(h,p,q,t);el.prepend(d)})}
-document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));const items=JSON.parse(localStorage.getItem(key)||'[]');items.unshift(x);localStorage.setItem(key,JSON.stringify(items));e.target.reset();document.getElementById('form').hidden=true;render()});render();
+function getItems(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+function toggleForm(show){document.getElementById('form').style.display=show?'block':'none';if(show)document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'})}
+function priceNum(v){return Number(String(v).replace(/[^0-9]/g,''))||0}
+function render(){
+let items=getItems(),q=document.getElementById('search').value.trim().toLowerCase(),type=document.getElementById('typeSearch').value,district=document.getElementById('district').value,sort=document.getElementById('sort').value;
+items=items.filter(x=>(!q||[x.title,x.address,x.details,x.district].join(' ').toLowerCase().includes(q))&&(!type||x.type===type)&&(!district||x.district===district));
+if(sort==='cheap')items.sort((a,b)=>priceNum(a.price)-priceNum(b.price));if(sort==='expensive')items.sort((a,b)=>priceNum(b.price)-priceNum(a.price));
+document.getElementById('count').textContent=items.length+' ta e’lon';
+const list=document.getElementById('list');list.replaceChildren();
+if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Bu qidiruv bo‘yicha e’lon topilmadi.';list.append(empty);return}
+items.forEach(x=>{const card=document.createElement('article');card.className='card';if(x.image){const im=document.createElement('img');im.src=x.image;im.alt=x.title;im.style.cssText='width:100%;height:145px;object-fit:cover';im.onerror=()=>{im.remove()};card.append(im)}else{const ph=document.createElement('div');ph.className='photo';ph.textContent='⌂';card.append(ph)}
+const body=document.createElement('div');body.className='cardbody';const tag=document.createElement('span');tag.className='tag';tag.textContent=x.type||'Ijara';const h=document.createElement('h3');h.textContent=x.title;const price=document.createElement('div');price.className='price';price.textContent=x.price;const meta=document.createElement('div');meta.className='meta';meta.textContent='⌖ '+(x.address||'Angren')+' · '+(x.district||'');const details=document.createElement('p');details.className='meta';details.textContent=x.details||'';const phone=document.createElement('a');phone.className='phone';phone.href='tel:'+String(x.phone||'').replace(/[^+0-9]/g,'');phone.textContent='☎ '+(x.phone||'Telefon ko‘rsatilmagan');body.append(tag,h,price,meta,details,phone);card.append(body);list.append(card)})
+}
+document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));const items=getItems();items.unshift(x);localStorage.setItem(key,JSON.stringify(items));e.target.reset();toggleForm(false);render();window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('search').addEventListener('input',render);render();
 </script>
 </body></html>
