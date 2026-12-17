@@ -51,7 +51,7 @@ footer{background:#0b2a4a;color:#d5e1ed;text-align:center;padding:23px;font-size
 <label>Hudud<select name="district"><option>1-mavze</option><option>2-mavze</option><option>3-mavze</option><option>4-mavze</option><option>5-mavze</option><option>Boshqa</option></select></label>
 <label class="wide">To‘liq manzil<input name="address" required placeholder="Angren, mavze yoki dahasi"></label>
 <label>Telefon raqami<input name="phone" required type="tel" placeholder="+998 90 123 45 67"></label>
-<label>Rasm havolasi (ixtiyoriy)<input name="image" type="url" placeholder="https://..."></label>
+<label>Uy rasmi (telefon galereyasidan)<input name="imageFile" type="file" accept="image/*"></label>
 <label class="wide">Qo‘shimcha ma’lumot<textarea name="details" rows="3" placeholder="Xonalar soni, sharoitlari va boshqa ma’lumotlar"></textarea></label>
 </div><button type="submit">E’lonni saqlash</button></form>
 <div class="notice">Hozirgi sinov versiyasida e’lonlar faqat shu brauzerda saqlanadi. Barcha odamlarga bir xil ko‘rinishi uchun saytga umumiy ma’lumotlar bazasini ulash kerak.</div>
@@ -73,7 +73,7 @@ if(!items.length){const empty=document.createElement('div');empty.className='emp
 items.forEach(x=>{const card=document.createElement('article');card.className='card';if(x.image){const im=document.createElement('img');im.src=x.image;im.alt=x.title;im.style.cssText='width:100%;height:145px;object-fit:cover';im.onerror=()=>{im.remove()};card.append(im)}else{const ph=document.createElement('div');ph.className='photo';ph.textContent='⌂';card.append(ph)}
 const body=document.createElement('div');body.className='cardbody';const tag=document.createElement('span');tag.className='tag';tag.textContent=x.type||'Ijara';const h=document.createElement('h3');h.textContent=x.title;const price=document.createElement('div');price.className='price';price.textContent=x.price;const meta=document.createElement('div');meta.className='meta';meta.textContent='⌖ '+(x.address||'Angren')+' · '+(x.district||'');const details=document.createElement('p');details.className='meta';details.textContent=x.details||'';const phone=document.createElement('a');phone.className='phone';phone.href='tel:'+String(x.phone||'').replace(/[^+0-9]/g,'');phone.textContent='☎ '+(x.phone||'Telefon ko‘rsatilmagan');body.append(tag,h,price,meta,details,phone);card.append(body);list.append(card)})
 }
-document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));const items=getItems();items.unshift(x);localStorage.setItem(key,JSON.stringify(items));e.target.reset();toggleForm(false);render();window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();const form=e.target;const x=Object.fromEntries(new FormData(form));const file=form.elements.imageFile.files[0];const save=(image)=>{x.image=image||'';delete x.imageFile;try{const items=getItems();items.unshift(x);localStorage.setItem(key,JSON.stringify(items));form.reset();toggleForm(false);render();window.scrollTo({top:0,behavior:'smooth'})}catch(err){alert('Rasm juda katta bo‘lishi mumkin. Kichikroq rasm tanlang.')}};if(file){if(file.size>1200000){alert('Iltimos, 1.2 MB dan kichik rasm tanlang.');return}const reader=new FileReader();reader.onload=()=>save(reader.result);reader.onerror=()=>alert('Rasmni o‘qib bo‘lmadi.');reader.readAsDataURL(file)}else{save('')}});
 document.getElementById('search').addEventListener('input',render);render();
 </script>
 </body></html>
